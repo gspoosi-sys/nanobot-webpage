@@ -1,0 +1,16 @@
+[Unit]
+Description=nanobot-webpage
+After=network.target
+
+[Service]
+Type=simple
+User=nanobot
+Group=nanobot
+WorkingDirectory=/home/nanobot/.nanobot/workspace/nanobot-webpage
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/nanobot/.local/bin/uv run uvicorn app:app --host 127.0.0.1 --port 9443
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
